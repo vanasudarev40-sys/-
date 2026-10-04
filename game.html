@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лови звезду</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #1b1f3b;
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    user-select: none;
+  }
+  h1 { margin: 0 0 8px; }
+  #info { margin-bottom: 12px; font-size: 20px; }
+  #field {
+    position: relative;
+    width: min(90vw, 500px);
+    height: min(60vh, 400px);
+    background: #2a2f5a;
+    border: 3px solid #5c6bc0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  #star {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    font-size: 40px;
+    line-height: 50px;
+    text-align: center;
+    cursor: pointer;
+    display: none;
+  }
+  #start {
+    margin-top: 16px;
+    padding: 10px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    background: #ffca28;
+    cursor: pointer;
+  }
+  #start:hover { background: #ffd54f; }
+</style>
+</head>
+<body>
+  <h1>⭐ Лови звезду</h1>
+  <div id="info">Очки: <span id="score">0</span> · Время: <span id="time">20</span></div>
+  <div id="field"><div id="star">⭐</div></div>
+  <button id="start">Старт</button>
+
+<script>
+  const field = document.getElementById('field');
+  const star = document.getElementById('star');
+  const scoreEl = document.getElementById('score');
+  const timeEl = document.getElementById('time');
+  const startBtn = document.getElementById('start');
+
+  const GAME_TIME = 20;
+  let score = 0;
+  let timeLeft = GAME_TIME;
+  let timer = null;
+
+  function moveStar() {
+    const x = Math.random() * (field.clientWidth - star.offsetWidth);
+    const y = Math.random() * (field.clientHeight - star.offsetHeight);
+    star.style.left = x + 'px';
+    star.style.top = y + 'px';
+  }
+
+  function startGame() {
+    score = 0;
+    timeLeft = GAME_TIME;
+    scoreEl.textContent = score;
+    timeEl.textContent = timeLeft;
+    startBtn.disabled = true;
+    star.style.display = 'block';
+    moveStar();
+
+    timer = setInterval(() => {
+      timeLeft--;
+      timeEl.textContent = timeLeft;
+      if (timeLeft <= 0) endGame();
+    }, 1000);
+  }
+
+  function endGame() {
+    clearInterval(timer);
+    star.style.display = 'none';
+    startBtn.disabled = false;
+    startBtn.textContent = 'Играть снова';
+    alert('Время вышло! Твой счёт: ' + score);
+  }
+
+  star.addEventListener('click', () => {
+    score++;
+    scoreEl.textContent = score;
+    moveStar();
+  });
+
+  startBtn.addEventListener('click', startGame);
+</script>
+</body>
+</html>
